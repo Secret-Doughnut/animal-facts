@@ -1,0 +1,84 @@
+* {
+    font-family: "Shantell Sans", cursive;
+}
+
+/************************* Header ***************************/
+
+header {
+    padding: 25px 25px 15px 15px;
+    display: flex;
+    background-color: #722e2e;
+}
+
+header img {
+    width: 50px;
+    height: auto;
+}
+
+header h2 {
+    font-size: 30px;
+    color: #cfdde0;
+}
+
+header button {
+    width: 3rem;
+    height: auto;
+    align-self: center;
+    margin-left: auto;
+}
+
+/************************* Hamburger ***************************/
+
+#hamburger {
+    background: none;
+    border: none;
+    color: #cfdde0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#hamburger::before {
+    content: "\2630";
+    font-size: 3rem;
+}
+
+#hamburger.show::before {
+    content: "\00D7";
+    font-size: 3rem;
+}
+
+/********************** Nav Bar ***********************/
+
+#navigation {
+    display: none;
+}
+
+#navigation.show {
+    display: block;
+}
+
+#navigation a.visited {
+    color: #675fb3;
+}
+
+#navigation ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/************************* Footer ***************************/
+
+.copyright {
+    font-size: 20px;
+    text-align: center;
+    padding: 1.5rem 0 2.5rem 0;
+    background-color: #722e2e;
+    margin-top: 50px;
+    color: #cfdde0;
+}
+
+#visit {
+    max-width: 80%;
+    justify-self: center;
+}
