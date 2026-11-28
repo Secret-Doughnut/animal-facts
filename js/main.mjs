@@ -1,4 +1,4 @@
-import { axolotlData } from "./animalcard.js";
+import { catData, dogData } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
@@ -10,6 +10,7 @@ hamburger.addEventListener("click", () => {
 })
 
 
-const test = axolotlData();
+const test = dogData();
+
 
 console.log(test);
