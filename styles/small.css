@@ -2,12 +2,17 @@
     font-family: "Shantell Sans", cursive;
 }
 
+:root {
+    --main-color: #722e2e;
+    --second-color: #cfdde0;
+}
+
 /************************* Header ***************************/
 
 header {
     padding: 25px 25px 15px 15px;
     display: flex;
-    background-color: #722e2e;
+    background-color: var(--main-color);
 }
 
 header img {
@@ -17,7 +22,7 @@ header img {
 
 header h2 {
     font-size: 30px;
-    color: #cfdde0;
+    color: var(--second-color);
 }
 
 header button {
@@ -32,18 +37,20 @@ header button {
 #hamburger {
     background: none;
     border: none;
-    color: #cfdde0;
+    color: var(--second-color);
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 #hamburger::before {
     content: "\2630";
     font-size: 3rem;
+    cursor: pointer;
 }
 
 #hamburger.show::before {
     content: "\00D7";
     font-size: 3rem;
+    cursor: pointer;
 }
 
 /********************** Nav Bar ***********************/
@@ -56,14 +63,20 @@ header button {
     display: block;
 }
 
-#navigation a.visited {
-    color: #675fb3;
-}
-
 #navigation ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
+}
+
+#navigation a {
+    display: block;
+    font-size: 4vw;
+    color: var(--second-color);
+    text-decoration: none;
+    border-bottom: solid 2px #080714;
+    background-color: #675fb3;
+    padding: 1rem 75px;
 }
 
 
@@ -73,9 +86,9 @@ header button {
     font-size: 20px;
     text-align: center;
     padding: 1.5rem 0 2.5rem 0;
-    background-color: #722e2e;
+    background-color: var(--main-color);
     margin-top: 50px;
-    color: #cfdde0;
+    color: var(--second-color);
 }
 
 #visit {
