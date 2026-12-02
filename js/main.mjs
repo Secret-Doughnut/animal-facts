@@ -1,4 +1,4 @@
-import { catData, dogData } from "./animalcard.js";
+import { catData } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
