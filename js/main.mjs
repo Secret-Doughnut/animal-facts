@@ -10,7 +10,7 @@ hamburger.addEventListener("click", () => {
 })
 
 
-const test = dogData();
+const test = catData();
 
 
 console.log(test);
