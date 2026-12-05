@@ -2,14 +2,27 @@
 // It might be better if I seperate the facts from
 // the API first.
 
-export function createAnimalFactCard(animal, cardHolder, keyword) {
+export function createCatFactCard(animal, cardHolder) {
         
+    console.log(animal);
+
     let textContainer = document.createElement("div");
     let image = document.createElement("img");
     let text = document.createElement("p");
     let learnMoreButton = document.createElement("button");
 
     learnMoreButton.textContent = "Learn More";
-    text.textContent = animal;
+    text.textContent = animal[0];
+    image.setAttribute("src", animal[1]);
+    image.setAttribute("alt", "placeholder");
+    image.setAttribute("loading", "lazy");
+    image.setAttribute("height", 200);
+    image.setAttribute("Width", 300)
+    console.log(image);
+
+    cardHolder.appendChild(image);
+    cardHolder.appendChild(textContainer);
+    textContainer.appendChild(text);
+    textContainer.appendChild(learnMoreButton);
 
 }

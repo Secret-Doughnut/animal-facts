@@ -79,6 +79,35 @@ header button {
     padding: 1rem 75px;
 }
 
+/************************* Fact Cards *************************/
+
+#fact-list div {
+    font-size: 20px;
+    padding: 20px;
+    max-width: 500px;
+    display: grid;
+    align-items: center;
+    text-align: center;
+    min-height: 100px;
+    justify-self: center;
+    margin-top: 0;
+    background-color: #581f1fe5;
+    color: var(--second-color);
+    border-radius: 20px;
+    margin: 10px;
+}
+
+#fact-list div button {
+    height: 40px;
+    font-size: 22px;
+    font-family: sans-serif;
+}
+
+#fact-list img {
+    display: block;
+    justify-self: center;
+}
+
 
 /************************* Footer ***************************/
 

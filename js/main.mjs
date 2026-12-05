@@ -1,5 +1,5 @@
 import { catData, catImages, GetCatFactsReady } from "./fetch.js";
-import { createAnimalFactCard } from "./animalcard.js";
+import { createCatFactCard } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
@@ -20,6 +20,9 @@ const catFacts = {
 let counter = 0;
 let arrayNumber = "Bomb";
 
+const keys = Object.keys(catFacts);
+console.log(keys);
+
 
 const test = await catData();
 
@@ -28,15 +31,16 @@ const imageTest = await catImages();
 
 GetCatFactsReady(test, catFacts, imageTest);
 
-// console.log(catFacts);
 
-while (counter != 4) {
-    for (let i in catFacts) {
-        console.log(i);
-        console.log("Boo!");
-        i = arrayNumber;
-        console.log(arrayNumber);
-    }
-    createAnimalFactCard(catFacts, factList, arrayNumber);
-    counter += 1;
-}
+keys.forEach(fact => {
+    createCatFactCard(catFacts[fact], factList)
+});
+
+
+// while (counter != 4) {
+//     for (let i in catFacts) {
+//         arrayNumber = i;
+//         createCatFactCard(catFacts.arrayNumber, factList);
+//         counter += 1;
+//     }
+// }
