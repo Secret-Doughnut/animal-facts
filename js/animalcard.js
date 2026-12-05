@@ -1,17 +1,15 @@
+// The file path might be animal.data.something. Hmm...
+// It might be better if I seperate the facts from
+// the API first.
 
+export function createAnimalFactCard(animal, cardHolder, keyword) {
+        
+    let textContainer = document.createElement("div");
+    let image = document.createElement("img");
+    let text = document.createElement("p");
+    let learnMoreButton = document.createElement("button");
 
-export async function catData() {
-    try {
-        const response = await fetch("https://catfact.ninja/facts?max_length=999&limit=333");
-        if (response.ok) {
-            const data = await response.json();
-            return await data;
-        }
-        else {
-            throw Error(await response.text());
-        }
-    }
-    catch (error) {
-        console.log(error);
-    }
+    learnMoreButton.textContent = "Learn More";
+    text.textContent = animal;
+
 }

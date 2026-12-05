@@ -71,7 +71,7 @@ header button {
 
 #navigation a {
     display: block;
-    font-size: 4vw;
+    font-size: 30px;
     color: var(--second-color);
     text-decoration: none;
     border-bottom: solid 2px #080714;
