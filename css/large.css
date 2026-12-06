@@ -1,0 +1,53 @@
+@media only screen and (min-width: 700px) {
+
+    /* Card Changes */
+    
+    .card:nth-child(even) {
+        position: relative;
+        margin-left: 20vw;
+    }
+
+    .card:nth-child(odd) {
+        position: relative;
+        margin-right: 20vw;
+    }
+
+    /* Nav Bar Changes */
+
+    #hamburger {
+        display: none;
+    }
+    
+    #hello {
+        display: flex;
+        flex-direction: row;
+        background-color: #722e2e;
+    }
+
+    #navigation {
+        align-self: center;
+        margin-left: auto;
+        display: block;
+    }
+
+    #navigation a {
+        padding: 0 1px;
+        background: none;
+        border: none;
+        font-size: 30px;
+    }
+
+    #navigation ul {
+        display: flex;
+    }
+
+    #navigation ul li {
+        padding: 20px;
+    }
+
+    #navigation li.current a {
+        background-color: transparent;
+    }
+
+    
+}

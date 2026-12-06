@@ -3,9 +3,8 @@
 // the API first.
 
 export function createCatFactCard(animal, cardHolder) {
-        
-    console.log(animal);
 
+    let cardContainer = document.createElement("div");
     let textContainer = document.createElement("div");
     let image = document.createElement("img");
     let text = document.createElement("p");
@@ -17,12 +16,20 @@ export function createCatFactCard(animal, cardHolder) {
     image.setAttribute("alt", "placeholder");
     image.setAttribute("loading", "lazy");
     image.setAttribute("height", 200);
-    image.setAttribute("Width", 300)
-    console.log(image);
 
-    cardHolder.appendChild(image);
-    cardHolder.appendChild(textContainer);
+    cardContainer.classList.add("card");
+
     textContainer.appendChild(text);
-    textContainer.appendChild(learnMoreButton);
+
+    cardContainer.appendChild(image);
+    cardContainer.appendChild(textContainer);
+    cardContainer.appendChild(learnMoreButton);
+
+    cardHolder.appendChild(cardContainer);
+
+    // cardHolder.appendChild(image);
+    // cardHolder.appendChild(textContainer);
+    // textContainer.appendChild(text);
+    // textContainer.appendChild(learnMoreButton);
 
 }

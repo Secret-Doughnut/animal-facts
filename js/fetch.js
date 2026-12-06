@@ -1,4 +1,4 @@
-export async function catData() {
+export async function getCatData() {
     try {
         const response = await fetch("https://catfact.ninja/facts?max_length=999&limit=333&page=1");
         if (response.ok) {
@@ -14,7 +14,7 @@ export async function catData() {
     }
 }
 
-export async function catImages() {
+export async function getCatImages() {
     try {
         const response = await fetch("./json/catfacts.json");
         if (response.ok) {
