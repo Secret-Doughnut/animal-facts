@@ -1,9 +1,10 @@
 import { getCatData, getCatImages, GetCatFactsReady } from "./fetch.js";
-import { createCatFactCard } from "./animalcard.js";
+import { createCatFactCard, animalTab } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
 const factList = document.querySelector("#fact-list");
+const tabBar = document.querySelector("#tab-bar p");
 
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("show");
@@ -31,6 +32,7 @@ if (factList) {
     keys.forEach(fact => {
         createCatFactCard(catFacts[fact], factList)
     });
+
 }
 
 
