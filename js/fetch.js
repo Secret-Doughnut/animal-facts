@@ -16,7 +16,7 @@ export async function getCatData() {
 
 export async function getCatImages() {
     try {
-        const response = await fetch("./json/catfacts.json");
+        const response = await fetch("../json/catfacts.json");
         if (response.ok) {
             const data = await response.json();
             return await data;

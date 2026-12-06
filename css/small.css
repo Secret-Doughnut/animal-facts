@@ -131,6 +131,15 @@ header button {
     justify-self: center;
 }
 
+.copyright a {
+    color: var(--second-color);
+    text-decoration: none;
+}
+
+.copyright a:visited {
+    color: var(--second-color);
+}
+
 /************************* Tab Thingie ************************/
 
 .current-animal {
