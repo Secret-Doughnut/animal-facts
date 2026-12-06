@@ -133,7 +133,7 @@ header button {
 
 /************************* Tab Thingie ************************/
 
-#current-animal {
+.current-animal {
     background-color: rgb(168, 73, 17);
     color: var(--second-color);
     display: grid;
@@ -143,22 +143,34 @@ header button {
     width: 100%;
     font-size: 40px;
     cursor: pointer;
+    height: 100px;
+    transition: height 0.1s;
 }
 
-#current-animal p {
+.current-animal p {
     justify-self: center;
     margin: 20px;
 }
 
-#current-animal button {
+.current-animal button {
     height: 50px;
     font-size: 20px;
     cursor: pointer;
+    width: 100%;
+    display: none;
 }
 
-#current-animal:hover {
-    height: 115px;
+.current-animal:hover {
+    height: 130px;
+    transition: 2s;
 }
+
+/* #move-up {
+    background-color: rgb(153, 110, 110);
+    position: fixed;
+    display: block;
+    top: 600px;
+} */
     
 /* #tab-bar {
     background-color: rgba(143, 54, 12, 0.712);

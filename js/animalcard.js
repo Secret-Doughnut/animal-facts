@@ -32,7 +32,3 @@ export function createCatFactCard(animal, cardHolder) {
     // textContainer.appendChild(text);
     // textContainer.appendChild(learnMoreButton);
 }
-
-export function animalTab() {
-    
-}
