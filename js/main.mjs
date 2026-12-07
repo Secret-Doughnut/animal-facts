@@ -1,4 +1,4 @@
-import { getCatData, getCatImages, GetCatFactsReady } from "./fetch.js";
+import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData } from "./fetch.js";
 import { createCatFactCard } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");
@@ -34,7 +34,13 @@ if (factList) {
     keys.forEach(fact => {
         createCatFactCard(catFacts[fact], factList)
     });
+}
 
+const placeholder = false;
+
+if (placeholder = true) {
+    const bunnyData = await getBunnyData();
+    const snakeData = await getSnakeData();
 }
 
 

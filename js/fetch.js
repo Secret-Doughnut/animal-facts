@@ -30,6 +30,38 @@ export async function getCatImages() {
     }
 }
 
+export async function getBunnyData() {
+        try {
+        const response = await fetch("./json/bunnyfacts.json");
+        if (response.ok) {
+            const data = await response.json();
+            return await data;
+        }
+        else {
+            throw Error(await response.text());
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+export async function getSnakeData() {
+        try {
+        const response = await fetch("./json/snakefacts.json");
+        if (response.ok) {
+            const data = await response.json();
+            return await data;
+        }
+        else {
+            throw Error(await response.text());
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
 // The following function is to select the facts 
 // I would like to display on the site itself.
 
