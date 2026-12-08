@@ -7,8 +7,9 @@ const factList = document.querySelector("#fact-list");
 const floatingBar = document.querySelector(".current-animal");
 const barName = document.querySelector(".current-animal p");
 const animalButton = document.querySelectorAll(".current-animal button");
+const answerBox = document.querySelector("#quiz");
 
-let currentAnimal = "Bunnies";
+let currentAnimal = "Cats";
 
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("show");
@@ -22,8 +23,8 @@ const catFacts = {
     "fact4": ["fact", "image"],
 };
 
-
-floatingBar.addEventListener("click", () => {
+if (floatingBar) {
+    floatingBar.addEventListener("click", () => {
 
     if (!floatingBar.hasAttribute("id")) {
         floatingBar.setAttribute("id", "move-up");
@@ -31,8 +32,9 @@ floatingBar.addEventListener("click", () => {
     else if (floatingBar.hasAttribute("id")) {
         floatingBar.removeAttribute("id");
     }
-
 })
+}
+
 
 animalButton.forEach(button => {
     button.addEventListener("click", () => {
@@ -51,7 +53,8 @@ animalButton.forEach(button => {
 async function createCards() {
     console.log(currentAnimal);
     
-    if (currentAnimal == "Cats") {
+    if (factList) {
+        if (currentAnimal == "Cats") {
         const keys = Object.keys(catFacts);
     
         const catData = await getCatData();
@@ -77,6 +80,7 @@ async function createCards() {
         const snakeData = await getSnakeData();
         console.log(snakeData);
         createAnimalFactCard(snakeData, factList);
+    }
     }
 }
 
@@ -119,3 +123,7 @@ if (placeholder == true) {
 //         counter += 1;
 //     }
 // }
+
+if (answerBox) {
+
+}

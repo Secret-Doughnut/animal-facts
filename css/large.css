@@ -58,5 +58,26 @@
     .current-animal:hover {
         height: 110px;
     }
+
+    /* Quiz Game */
+
+    #quiz {
+        width: 70vw;
+        margin-top: 60px;
+    }
+
+    #quiz p {
+        padding: 70px;
+    }
+
+    #true-or-false {
+        display: flex;
+        width: 70vw;
+    }
+
+    #true, #false {
+        font-size: 70px;
+        width: 30vw;
+    }
     
 }

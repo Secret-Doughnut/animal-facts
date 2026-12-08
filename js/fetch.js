@@ -62,6 +62,39 @@ export async function getSnakeData() {
     }
 }
 
+export async function getCorrectAnswersData() {
+        try {
+        const response = await fetch("./json/correctanswers.json");
+        if (response.ok) {
+            const data = await response.json();
+            return await data;
+        }
+        else {
+            throw Error(await response.text());
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+export async function getGetWrongAnswersData() {
+        try {
+        const response = await fetch("./json/falseanswers.json");
+        if (response.ok) {
+            const data = await response.json();
+            return await data;
+        }
+        else {
+            throw Error(await response.text());
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
 // The following function is to select the facts 
 // I would like to display on the site itself.
 
