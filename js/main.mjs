@@ -1,4 +1,4 @@
-import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData } from "./fetch.js";
+import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData, getCorrectAnswersData, getGetWrongAnswersData } from "./fetch.js";
 import { createAnimalFactCard, createCatFactCard } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");

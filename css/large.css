@@ -73,6 +73,7 @@
     #true-or-false {
         display: flex;
         width: 70vw;
+        justify-content: space-between;
     }
 
     #true, #false {
