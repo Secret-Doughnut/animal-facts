@@ -5,6 +5,10 @@ const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
 const factList = document.querySelector("#fact-list");
 const floatingBar = document.querySelector(".current-animal");
+const barName = document.querySelector(".current-animal p");
+const animalButton = document.querySelectorAll(".current-animal button");
+
+let currentAnimal = "Cats";
 
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("show");
@@ -18,27 +22,82 @@ const catFacts = {
     "fact4": ["fact", "image"],
 };
 
-floatingBar.setAttribute("id", "move-up");
+
+floatingBar.addEventListener("click", () => {
+
+    if (!floatingBar.hasAttribute("id")) {
+        floatingBar.setAttribute("id", "move-up");
+    }
+    else if (floatingBar.hasAttribute("id")) {
+        floatingBar.removeAttribute("id");
+    }
+
+})
+
+animalButton.forEach(button => {
+    button.addEventListener("click", () => {
+        barName.textContent = button.textContent;
+        currentAnimal = button.textContent;
+        console.log(currentAnimal);
+        createCards();
+    })
+});
+
+// floatingBar.setAttribute("id", "move-up");
+
+// floatingBar.removeAttribute("id");
 
 
-if (factList) {
+async function createCards() {
     let counter = 0;
-    const keys = Object.keys(catFacts);
+
+    if (currentAnimal == "Cats") {
+        const keys = Object.keys(catFacts);
     
-    const catData = await getCatData();
-    const catImages = await getCatImages();
+        const catData = await getCatData();
+        const catImages = await getCatImages();
 
-    GetCatFactsReady(catData, catFacts, catImages);
+        GetCatFactsReady(catData, catFacts, catImages);
 
 
-    keys.forEach(fact => {
-        createCatFactCard(catFacts[fact], factList)
-    });
+        keys.forEach(fact => {
+            createCatFactCard(catFacts[fact], factList)
+        });
+    }
+    else if (currentAnimal == "Bunnies") {
+        console.log("I am now a bunny!");
+    }
+    else if (currentAnimal == "Snakes") {
+        console.log("I am now a snake!");
+    }
 }
+
+createCards();
+
+// if (factList) {
+//     let counter = 0;
+    
+//     if (currentAnimal = "Cats") {
+//         const keys = Object.keys(catFacts);
+    
+//         const catData = await getCatData();
+//         const catImages = await getCatImages();
+
+//         GetCatFactsReady(catData, catFacts, catImages);
+
+
+//         keys.forEach(fact => {
+//             createCatFactCard(catFacts[fact], factList)
+//         });
+//     }
+//     else if (currentAnimal = "Bunnies") {
+//         console.log("I am now a bunny!");
+//     }
+// }
 
 const placeholder = false;
 
-if (placeholder = true) {
+if (placeholder == true) {
     const bunnyData = await getBunnyData();
     const snakeData = await getSnakeData();
 }

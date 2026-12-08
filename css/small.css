@@ -174,12 +174,16 @@ header button {
     transition: 2s;
 }
 
-/* #move-up {
-    background-color: rgb(153, 110, 110);
+#move-up {
     position: fixed;
     display: block;
     top: 600px;
-} */
+    height: 600px;
+}
+
+#move-up button {
+    display: block;
+}
     
 /* #tab-bar {
     background-color: rgba(143, 54, 12, 0.712);
