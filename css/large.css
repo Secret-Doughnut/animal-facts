@@ -49,6 +49,14 @@
         background-color: transparent;
     }
 
+    /* Floating Bar */
 
+    .current-animal {
+        height: 80px;
+    }
+
+    .current-animal:hover {
+        height: 110px;
+    }
     
 }

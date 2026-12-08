@@ -32,3 +32,29 @@ export function createCatFactCard(animal, cardHolder) {
     // textContainer.appendChild(text);
     // textContainer.appendChild(learnMoreButton);
 }
+
+export function createAnimalFactCard(animal, cardHolder) {
+    animal.facts.forEach(fact => {
+        let cardContainer = document.createElement("div");
+        let textContainer = document.createElement("div");
+        let image = document.createElement("img");
+        let text = document.createElement("p");
+        let learnMoreButton = document.createElement("button");
+
+        learnMoreButton.textContent = "Learn More";
+        text.textContent = `${fact.text}`;
+        image.setAttribute("src", fact.image);
+        image.setAttribute("alt", fact.alt);
+        image.setAttribute("loading", "lazy");
+
+        cardContainer.classList.add("card");
+
+        textContainer.appendChild(text);
+
+        cardContainer.appendChild(image);
+        cardContainer.appendChild(textContainer);
+        cardContainer.appendChild(learnMoreButton);
+
+        cardHolder.appendChild(cardContainer);
+    });
+}

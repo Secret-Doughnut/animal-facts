@@ -1,5 +1,5 @@
 import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData } from "./fetch.js";
-import { createCatFactCard } from "./animalcard.js";
+import { createAnimalFactCard, createCatFactCard } from "./animalcard.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
@@ -8,7 +8,7 @@ const floatingBar = document.querySelector(".current-animal");
 const barName = document.querySelector(".current-animal p");
 const animalButton = document.querySelectorAll(".current-animal button");
 
-let currentAnimal = "Cats";
+let currentAnimal = "Bunnies";
 
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("show");
@@ -49,8 +49,8 @@ animalButton.forEach(button => {
 
 
 async function createCards() {
-    let counter = 0;
-
+    console.log(currentAnimal);
+    
     if (currentAnimal == "Cats") {
         const keys = Object.keys(catFacts);
     
@@ -59,16 +59,24 @@ async function createCards() {
 
         GetCatFactsReady(catData, catFacts, catImages);
 
+        factList.innerHTML = "";
 
         keys.forEach(fact => {
             createCatFactCard(catFacts[fact], factList)
         });
     }
     else if (currentAnimal == "Bunnies") {
+        factList.innerHTML = "";
         console.log("I am now a bunny!");
+        const bunnyData = await getBunnyData();
+        createAnimalFactCard(bunnyData, factList);
     }
     else if (currentAnimal == "Snakes") {
+        factList.innerHTML = "";
         console.log("I am now a snake!");
+        const snakeData = await getSnakeData();
+        console.log(snakeData);
+        createAnimalFactCard(snakeData, factList);
     }
 }
 
