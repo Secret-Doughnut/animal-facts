@@ -85,6 +85,10 @@ header button {
     color: #8c9799;
 }
 
+#navigation a:hover {
+    border-bottom: #ce93d6 solid 2px;
+}
+
 /************************* Fact Cards *************************/
 
 .card {

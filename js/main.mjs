@@ -52,10 +52,6 @@ animalButton.forEach(button => {
     })
 });
 
-// floatingBar.setAttribute("id", "move-up");
-
-// floatingBar.removeAttribute("id");
-
 
 async function createCards() {
     
@@ -90,37 +86,6 @@ async function createCards() {
 }
 
 createCards();
-
-// if (factList) {
-//     let counter = 0;
-    
-//     if (currentAnimal = "Cats") {
-//         const keys = Object.keys(catFacts);
-    
-//         const catData = await getCatData();
-//         const catImages = await getCatImages();
-
-//         GetCatFactsReady(catData, catFacts, catImages);
-
-
-//         keys.forEach(fact => {
-//             createCatFactCard(catFacts[fact], factList)
-//         });
-//     }
-//     else if (currentAnimal = "Bunnies") {
-//         console.log("I am now a bunny!");
-//     }
-// }
-
-
-
-// while (counter != 4) {
-//     for (let i in catFacts) {
-//         arrayNumber = i;
-//         createCatFactCard(catFacts.arrayNumber, factList);
-//         counter += 1;
-//     }
-// }
 
 if (answerBox) {
     const correctAnswers = await getCorrectAnswersData();

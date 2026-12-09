@@ -99,11 +99,6 @@ export async function getWrongAnswersData() {
 // I would like to display on the site itself.
 
 export function GetCatFactsReady(data, dictionary, imageData) {
-    // console.log(data.data[331].fact);
-    // console.log(data.data[3].fact);
-    // console.log(data.data[309].fact);
-    // console.log(data.data[173].fact);
-    // console.log(imageData.images[0].picture);
 
     dictionary.fact1[0] = data.data[331].fact;
     dictionary.fact2[0] = data.data[3].fact;
@@ -115,19 +110,3 @@ export function GetCatFactsReady(data, dictionary, imageData) {
     dictionary.fact3[1] = imageData.credits[2].picture;
     dictionary.fact4[1] = imageData.credits[3].picture;
 }
-
-// Photo by Ramon Karolan: https://www.pexels.com/photo/close-up-portrait-of-a-tabby-cat-s-eyes-33676335/
-
-// Cat eye fact photo (173).
-
-// Photo by Arina Krasnikova: https://www.pexels.com/photo/brown-tabby-cat-s-paws-in-close-up-photography-7726305/
-
-// Cat being left handed fact photo (331).
-
-// Photo by Gizem Gökce: https://www.pexels.com/photo/group-of-cats-relaxing-on-a-wooden-bench-39688266/
-
-// Cat group fact photo (3).
-
-// Photo by xian dazonem: https://www.pexels.com/photo/close-up-of-cat-head-17475158/
-
-// Cat purring fact photo (309).
