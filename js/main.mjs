@@ -14,6 +14,7 @@ const questionBox = document.querySelector("#quiz p");
 const answerButtons = document.querySelectorAll("#true-or-false p");
 const messageThing = document.querySelector(".message");
 const credit = document.querySelector("#credit");
+const visit = document.querySelector("#visit");
 
 let currentAnimal = "Cats";
 
@@ -147,4 +148,16 @@ if (credit) {
     createCatCreditCard(catImages, credit);
     createAnimalCreditCard(bunnyData, credit);
     createAnimalCreditCard(snakeData, credit);
+}
+
+if (visit) {
+    let counter = Number(localStorage.getItem("time-visited")) || 1;
+
+    if (localStorage.getItem("time-visited") === null) {
+        localStorage.setItem("time-visited", 1);
+    }
+    else if (localStorage.getItem("time-visited")) {
+        localStorage.setItem("time-visited", counter + 1);
+        visit.textContent = `Nice to see you again! You have been here ${localStorage.getItem("time-visited")} times!`
+    }
 }

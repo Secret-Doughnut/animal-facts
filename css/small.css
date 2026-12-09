@@ -116,7 +116,7 @@ header button {
 
 /************************* Credit Card *******************/
 
-#thanks {
+#thanks, #visit {
     background-color: rgb(78, 24, 33);
     color: var(--second-color);
     text-align: center;
