@@ -1,5 +1,6 @@
-import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData, getCorrectAnswersData, getGetWrongAnswersData } from "./fetch.js";
+import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData, getCorrectAnswersData, getWrongAnswersData } from "./fetch.js";
 import { createAnimalFactCard, createCatFactCard } from "./animalcard.js";
+import { checkAnswer, generateQuestion } from "./quiz.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
@@ -8,6 +9,13 @@ const floatingBar = document.querySelector(".current-animal");
 const barName = document.querySelector(".current-animal p");
 const animalButton = document.querySelectorAll(".current-animal button");
 const answerBox = document.querySelector("#quiz");
+const questionBox = document.querySelector("#quiz p");
+const answerButtons = document.querySelectorAll("#true-or-false p");
+const messageThing = document.querySelector(".message");
+const modal = document.querySelector("#details");
+const title = document.querySelector("#details h2");
+const close = document.querySelector("#close");
+const credit = document.querySelector("#credit");
 
 let currentAnimal = "Cats";
 
@@ -22,6 +30,7 @@ const catFacts = {
     "fact3": ["fact", "image"],
     "fact4": ["fact", "image"],
 };
+
 
 if (floatingBar) {
     floatingBar.addEventListener("click", () => {
@@ -40,7 +49,6 @@ animalButton.forEach(button => {
     button.addEventListener("click", () => {
         barName.textContent = button.textContent;
         currentAnimal = button.textContent;
-        console.log(currentAnimal);
         createCards();
     })
 });
@@ -51,7 +59,7 @@ animalButton.forEach(button => {
 
 
 async function createCards() {
-    console.log(currentAnimal);
+    let counter = 1;
     
     if (factList) {
         if (currentAnimal == "Cats") {
@@ -65,21 +73,20 @@ async function createCards() {
         factList.innerHTML = "";
 
         keys.forEach(fact => {
-            createCatFactCard(catFacts[fact], factList)
+            createCatFactCard(catFacts[fact], factList, counter)
         });
     }
     else if (currentAnimal == "Bunnies") {
         factList.innerHTML = "";
         console.log("I am now a bunny!");
         const bunnyData = await getBunnyData();
-        createAnimalFactCard(bunnyData, factList);
+        createAnimalFactCard(bunnyData, factList, counter);
     }
     else if (currentAnimal == "Snakes") {
         factList.innerHTML = "";
         console.log("I am now a snake!");
         const snakeData = await getSnakeData();
-        console.log(snakeData);
-        createAnimalFactCard(snakeData, factList);
+        createAnimalFactCard(snakeData, factList, counter);
     }
     }
 }
@@ -107,13 +114,6 @@ createCards();
 //     }
 // }
 
-const placeholder = false;
-
-if (placeholder == true) {
-    const bunnyData = await getBunnyData();
-    const snakeData = await getSnakeData();
-}
-
 
 
 // while (counter != 4) {
@@ -125,5 +125,19 @@ if (placeholder == true) {
 // }
 
 if (answerBox) {
+    const correctAnswers = await getCorrectAnswersData();
+    const wrongAnswers = await getWrongAnswersData();
 
+    const answer = generateQuestion(correctAnswers, wrongAnswers, questionBox);
+
+    let usersAnswer = "Waiting for input";
+    
+    answerButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            usersAnswer = button.textContent;
+
+            // Function to check the answer here:
+            checkAnswer(usersAnswer, answer, messageThing);
+        })
+    })
 }

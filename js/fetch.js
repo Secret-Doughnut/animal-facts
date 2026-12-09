@@ -78,7 +78,7 @@ export async function getCorrectAnswersData() {
     }
 }
 
-export async function getGetWrongAnswersData() {
+export async function getWrongAnswersData() {
         try {
         const response = await fetch("./json/falseanswers.json");
         if (response.ok) {

@@ -114,6 +114,12 @@ header button {
     justify-self: center;
 }
 
+/************************* Learn More Button *******************/
+
+.card button {
+    cursor: pointer;
+}
+
 
 /************************* Footer ***************************/
 
@@ -259,6 +265,7 @@ header button {
     font-size: 25px;
     margin: 10px 0 0 0;
     visibility: hidden;
+    text-align: center;
 }
 
 #message {

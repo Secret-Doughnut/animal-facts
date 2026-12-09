@@ -2,8 +2,8 @@
 // It might be better if I seperate the facts from
 // the API first.
 
-export function createCatFactCard(animal, cardHolder) {
-
+export function createCatFactCard(animal, cardHolder, counter) {
+    
     let cardContainer = document.createElement("div");
     let textContainer = document.createElement("div");
     let image = document.createElement("img");
@@ -18,6 +18,8 @@ export function createCatFactCard(animal, cardHolder) {
     image.setAttribute("height", 200);
 
     cardContainer.classList.add("card");
+    learnMoreButton.classList.add(`info-button${counter}`);
+    counter += 1;
 
     textContainer.appendChild(text);
 
@@ -33,7 +35,7 @@ export function createCatFactCard(animal, cardHolder) {
     // textContainer.appendChild(learnMoreButton);
 }
 
-export function createAnimalFactCard(animal, cardHolder) {
+export function createAnimalFactCard(animal, cardHolder, counter) {
     animal.facts.forEach(fact => {
         let cardContainer = document.createElement("div");
         let textContainer = document.createElement("div");
@@ -48,6 +50,8 @@ export function createAnimalFactCard(animal, cardHolder) {
         image.setAttribute("loading", "lazy");
 
         cardContainer.classList.add("card");
+        learnMoreButton.classList.add(`info-button${counter}`);
+        counter += 1;
 
         textContainer.appendChild(text);
 
