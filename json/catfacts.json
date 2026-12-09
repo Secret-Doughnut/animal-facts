@@ -1,7 +1,7 @@
 {
     "credits": [
         {
-            "picture": "../images/cat-paws.webp",
+            "picture": "images/cat-paws.webp",
             "alt": "Image of two cat paws",
             "credit": "https://www.pexels.com/photo/brown-tabby-cat-s-paws-in-close-up-photography-7726305/",
             "author": "Photo by Arina Krasnikova",
@@ -9,7 +9,7 @@
             "factcredit": "https://catfact.ninja/#/"
         },
         {
-            "picture": "../images/cat-group.webp",
+            "picture": "images/cat-group.webp",
             "alt": "Image of a group of cats",
             "credit": "https://www.pexels.com/photo/group-of-cats-relaxing-on-a-wooden-bench-39688266/",
             "author": "Photo by Gizem Gökce",
@@ -17,7 +17,7 @@
             "factcredit": "https://catfact.ninja/#/"
         },
         {
-            "picture": "../images/cat-purring.webp",
+            "picture": "images/cat-purring.webp",
             "alt": "Image of a cat with it's eyes closed",
             "credit": "https://www.pexels.com/photo/close-up-of-cat-head-17475158/",
             "author": "Photo by xian dazonem",
@@ -25,7 +25,7 @@
             "factcredit": "https://catfact.ninja/#/"
         },
         {
-            "picture": "../images/cat-eyes.webp",
+            "picture": "images/cat-eyes.webp",
             "alt": "Image of a cat's eyes",
             "credit": "https://www.pexels.com/photo/close-up-portrait-of-a-tabby-cat-s-eyes-33676335/",
             "author": "Photo by Ramon Karolan",
