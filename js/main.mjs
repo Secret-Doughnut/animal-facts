@@ -1,6 +1,7 @@
 import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData, getCorrectAnswersData, getWrongAnswersData } from "./fetch.js";
 import { createAnimalFactCard, createCatFactCard } from "./animalcard.js";
 import { checkAnswer, generateQuestion } from "./quiz.js";
+import { createAnimalCreditCard, createCatCreditCard } from "./credits.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
@@ -12,9 +13,6 @@ const answerBox = document.querySelector("#quiz");
 const questionBox = document.querySelector("#quiz p");
 const answerButtons = document.querySelectorAll("#true-or-false p");
 const messageThing = document.querySelector(".message");
-const modal = document.querySelector("#details");
-const title = document.querySelector("#details h2");
-const close = document.querySelector("#close");
 const credit = document.querySelector("#credit");
 
 let currentAnimal = "Cats";
@@ -59,7 +57,6 @@ animalButton.forEach(button => {
 
 
 async function createCards() {
-    let counter = 1;
     
     if (factList) {
         if (currentAnimal == "Cats") {
@@ -73,21 +70,21 @@ async function createCards() {
         factList.innerHTML = "";
 
         keys.forEach(fact => {
-            createCatFactCard(catFacts[fact], factList, counter)
+            createCatFactCard(catFacts[fact], factList)
         });
     }
     else if (currentAnimal == "Bunnies") {
         factList.innerHTML = "";
         console.log("I am now a bunny!");
         const bunnyData = await getBunnyData();
-        createAnimalFactCard(bunnyData, factList, counter);
+        createAnimalFactCard(bunnyData, factList);
     }
     else if (currentAnimal == "Snakes") {
         factList.innerHTML = "";
         console.log("I am now a snake!");
         const snakeData = await getSnakeData();
-        createAnimalFactCard(snakeData, factList, counter);
-    }
+        createAnimalFactCard(snakeData, factList);
+        }
     }
 }
 
@@ -140,4 +137,14 @@ if (answerBox) {
             checkAnswer(usersAnswer, answer, messageThing);
         })
     })
+}
+
+if (credit) {
+    const catImages = await getCatImages();
+    const bunnyData = await getBunnyData();
+    const snakeData = await getSnakeData();
+
+    createCatCreditCard(catImages, credit);
+    createAnimalCreditCard(bunnyData, credit);
+    createAnimalCreditCard(snakeData, credit);
 }

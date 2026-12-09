@@ -110,10 +110,10 @@ export function GetCatFactsReady(data, dictionary, imageData) {
     dictionary.fact3[0] = data.data[309].fact;
     dictionary.fact4[0] = data.data[173].fact;
 
-    dictionary.fact1[1] = imageData.images[0].picture;
-    dictionary.fact2[1] = imageData.images[1].picture;
-    dictionary.fact3[1] = imageData.images[2].picture;
-    dictionary.fact4[1] = imageData.images[3].picture;
+    dictionary.fact1[1] = imageData.credits[0].picture;
+    dictionary.fact2[1] = imageData.credits[1].picture;
+    dictionary.fact3[1] = imageData.credits[2].picture;
+    dictionary.fact4[1] = imageData.credits[3].picture;
 }
 
 // Photo by Ramon Karolan: https://www.pexels.com/photo/close-up-portrait-of-a-tabby-cat-s-eyes-33676335/

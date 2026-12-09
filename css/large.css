@@ -79,6 +79,14 @@
     #true, #false {
         font-size: 70px;
         width: 30vw;
+    } 
+}
+
+@media only screen and (min-width: 600px) {
+
+        /* Credits */
+
+    #credit section {
+        min-width: 500px;
     }
-    
 }
