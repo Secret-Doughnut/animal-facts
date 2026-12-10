@@ -1,7 +1,7 @@
 export function createCatCreditCard(creditData, ul) {
 
     creditData.credits.forEach(data => {
-        console.log(data);
+        // console.log(data);
         const section = document.createElement("section");
         const author = document.createElement("a");
         const factAuthor = document.createElement("a");
@@ -31,7 +31,7 @@ export function createCatCreditCard(creditData, ul) {
 export function createAnimalCreditCard(creditData, ul) {
 
     creditData.facts.forEach(data => {
-        console.log(data);
+        // console.log(data);
         const section = document.createElement("section");
         const author = document.createElement("a");
         const factAuthor = document.createElement("a");

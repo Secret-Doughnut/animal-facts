@@ -57,18 +57,19 @@ async function createCards() {
     
     if (factList) {
         if (currentAnimal == "Cats") {
-        const keys = Object.keys(catFacts);
+            console.log("I am now a cat!")
+            const keys = Object.keys(catFacts);
     
-        const catData = await getCatData();
-        const catImages = await getCatImages();
+            const catData = await getCatData();
+            const catImages = await getCatImages();
 
-        GetCatFactsReady(catData, catFacts, catImages);
+            GetCatFactsReady(catData, catFacts, catImages);
 
-        factList.innerHTML = "";
+            factList.innerHTML = "";
 
-        keys.forEach(fact => {
-            createCatFactCard(catFacts[fact], factList)
-        });
+            keys.forEach(fact => {
+                createCatFactCard(catFacts[fact], factList)
+            });
     }
     else if (currentAnimal == "Bunnies") {
         factList.innerHTML = "";
