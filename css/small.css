@@ -301,4 +301,5 @@ header button {
     color: var(--second-color);
     border-radius: 20px;
     margin: 10px;
+    max-width: 500px;
 }
