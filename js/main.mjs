@@ -106,6 +106,15 @@ if (answerBox) {
     answerButtons.forEach(button => {
         button.addEventListener("click", () => {
             usersAnswer = button.textContent;
+            const selected = document.querySelector("#selected");
+            
+            if (selected) {
+                selected.removeAttribute("id");
+            }
+            else {
+                button.setAttribute("id", "selected");
+            }
+            
 
             // Function to check the answer here:
             checkAnswer(usersAnswer, answer, messageThing);

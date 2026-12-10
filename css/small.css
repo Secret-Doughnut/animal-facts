@@ -259,7 +259,7 @@ header button {
     justify-content: space-evenly;
 }
 
-#true, #false {
+.true, .false {
     color: #abc5ca;
     font-size: 100px;
     text-align: center;
@@ -267,12 +267,22 @@ header button {
     margin: 20px 0;
 }
 
-#true {
+.true {
     background-color: rgb(0, 87, 0);
 }
 
-#false {
+.false {
     background-color: rgb(97, 1, 1);
+}
+
+.true:hover {
+    background-color: rgb(0, 48, 0);
+    transition: 0.5s;
+}
+
+.false:hover {
+    background-color: rgb(49, 0, 0);
+    transition: 0.5s;
 }
 
 .message {
@@ -285,6 +295,10 @@ header button {
 
 #message {
     visibility: visible;
+}
+
+#selected {
+    background-color: rgb(29, 29, 73);
 }
 
 /************************* Wandering Dog **********************/
