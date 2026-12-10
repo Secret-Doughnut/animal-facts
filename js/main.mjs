@@ -1,7 +1,8 @@
-import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData, getCorrectAnswersData, getWrongAnswersData } from "./fetch.js";
+import { getCatData, getCatImages, GetCatFactsReady, getBunnyData, getSnakeData, getCorrectAnswersData, getWrongAnswersData, getRandomDogImage } from "./fetch.js";
 import { createAnimalFactCard, createCatFactCard } from "./animalcard.js";
 import { checkAnswer, generateQuestion } from "./quiz.js";
 import { createAnimalCreditCard, createCatCreditCard } from "./credits.js";
+import { wanderingDog } from "./wanderingdog.js";
 
 const hamburger = document.querySelector("#hamburger");
 const navigation = document.querySelector("#navigation");
@@ -15,13 +16,16 @@ const answerButtons = document.querySelectorAll("#true-or-false p");
 const messageThing = document.querySelector(".message");
 const credit = document.querySelector("#credit");
 const visit = document.querySelector("#visit");
+const main = document.querySelector("main");
 
 let currentAnimal = "Cats";
 
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("show");
     navigation.classList.toggle("show");
-})
+});
+
+const dogImage = await getRandomDogImage();
 
 const catFacts = {
     "fact1": ["fact", "image"],
@@ -40,7 +44,7 @@ if (floatingBar) {
     else if (floatingBar.hasAttribute("id")) {
         floatingBar.removeAttribute("id");
     }
-})
+    })
 }
 
 
@@ -55,38 +59,41 @@ animalButton.forEach(button => {
 
 async function createCards() {
     
-    if (factList) {
-        if (currentAnimal == "Cats") {
-            console.log("I am now a cat!")
-            const keys = Object.keys(catFacts);
+if (currentAnimal == "Cats") {
+    console.log("I am now a cat!")
+    const keys = Object.keys(catFacts);
     
-            const catData = await getCatData();
-            const catImages = await getCatImages();
+    const catData = await getCatData();
+    const catImages = await getCatImages();
 
-            GetCatFactsReady(catData, catFacts, catImages);
+    GetCatFactsReady(catData, catFacts, catImages);
 
-            factList.innerHTML = "";
+    factList.innerHTML = "";
 
-            keys.forEach(fact => {
-                createCatFactCard(catFacts[fact], factList)
-            });
+    keys.forEach(fact => {
+        createCatFactCard(catFacts[fact], factList)
+    });
+}
+else if (currentAnimal == "Bunnies") {
+    factList.innerHTML = "";
+    console.log("I am now a bunny!");
+    const bunnyData = await getBunnyData();
+    createAnimalFactCard(bunnyData, factList);
+}
+else if (currentAnimal == "Snakes") {
+    factList.innerHTML = "";
+    console.log("I am now a snake!");
+    const snakeData = await getSnakeData();
+    createAnimalFactCard(snakeData, factList);
     }
-    else if (currentAnimal == "Bunnies") {
-        factList.innerHTML = "";
-        console.log("I am now a bunny!");
-        const bunnyData = await getBunnyData();
-        createAnimalFactCard(bunnyData, factList);
-    }
-    else if (currentAnimal == "Snakes") {
-        factList.innerHTML = "";
-        console.log("I am now a snake!");
-        const snakeData = await getSnakeData();
-        createAnimalFactCard(snakeData, factList);
-        }
-    }
+
+wanderingDog(dogImage, main);
 }
 
-createCards();
+if (factList) {
+    createCards();
+}
+
 
 if (answerBox) {
     const correctAnswers = await getCorrectAnswersData();
@@ -104,6 +111,8 @@ if (answerBox) {
             checkAnswer(usersAnswer, answer, messageThing);
         })
     })
+
+    wanderingDog(dogImage, main);
 }
 
 if (credit) {
@@ -114,6 +123,8 @@ if (credit) {
     createCatCreditCard(catImages, credit);
     createAnimalCreditCard(bunnyData, credit);
     createAnimalCreditCard(snakeData, credit);
+
+    wanderingDog(dogImage, main);
 }
 
 if (visit) {

@@ -94,6 +94,22 @@ export async function getWrongAnswersData() {
     }
 }
 
+export async function getRandomDogImage() {
+        try {
+        const response = await fetch("https://dog.ceo/api/breeds/image/random");
+        if (response.ok) {
+            const data = await response.json();
+            return await data;
+        }
+        else {
+            throw Error(await response.text());
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
 
 // The following function is to select the facts 
 // I would like to display on the site itself.
