@@ -87,7 +87,7 @@ else if (currentAnimal == "Snakes") {
     createAnimalFactCard(snakeData, factList);
     }
 
-wanderingDog(dogImage, main);
+    wanderingDog(dogImage, main);
 }
 
 if (factList) {

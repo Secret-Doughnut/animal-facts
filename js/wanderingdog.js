@@ -9,8 +9,6 @@ export function wanderingDog(dogImage, main) {
         localStorage.setItem("counter", wanderingDogCounter + coinFlip);
     }
 
-    console.log(localStorage.getItem("counter"));
-
     if (localStorage.getItem("counter") >= 3) {
         createWanderingDog(dogImage, main);
     }
