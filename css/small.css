@@ -156,16 +156,15 @@ header button {
     justify-self: center;
 }
 
-#credit a {
+#credit a, .wanderingdogcard a {
     text-decoration: none;
     color: var(--second-color);
     font-size: 20px;
-    border: #1a0616e5 2px solid;
     margin-bottom: 5px;
 }
 
-#credit a:hover {
-    border-bottom: #ce93d6 solid 2px;
+#credit a:hover, .wanderingdogcard a:hover {
+    border: #ce93d6 solid 2px;
 }
 
 
